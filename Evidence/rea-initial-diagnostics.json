@@ -1,0 +1,27 @@
+{
+  "error": "JavaScript application analysis failed",
+  "code": "execution_failure",
+  "message": "Analysis could not complete. Retry once; if it continues, run `rea doctor`.",
+  "diagnostics": {
+    "source_path": ".webpack/main/index.js",
+    "phase": "source-transfer",
+    "message": "EPERM: operation not permitted, open 'C:\\Users\\Kiet\\AppData\\Local\\Temp\\rea-javascript-analysis-2fcf48f1ced30ceae1b36fdc0aaafa4f\\9120cf64-3da2-4b3a-8fb6-603c1053983f.source'"
+  },
+  "integrity_contradictions": [
+    {
+      "contradiction_id": "ic_92758f98b0ab1b0470b9012cfdec76f344adc668442de77c24fc53cba69648bb",
+      "occurrence_id": "occ_84b23895227ea9ea4d4a40b3f238bd8f5f31818a73ea1250cb783b77ee91ce7a",
+      "parent_artifact_id": "art_b2185616ab0add02e6220b18d3a24d7003046ea6bc9958547a0e9ccea10e5ddb",
+      "logical_path": "node_modules/ac_node_addon/build/Release/ac_node_addon.node",
+      "declared_sha256": "f1008e68d6ea506cafa2e0651e18579034afffcc84e27d51c20d809d93749950",
+      "observed_sha256": "87254c5b43d7658ef6af28360de12281c5683ce4e345c38259a1d6b70bdfafef",
+      "entry_kind": "file",
+      "unpacked": true,
+      "trust": "observed-untrusted",
+      "provenance": "container-integrity-metadata-versus-observed-bytes",
+      "limitations": [
+        "Observed bytes contradict declared integrity metadata and cannot support equivalence."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "path": ".webpack/main/sdk.js",
+    "term": "Post_EntrypointReturn",
+    "source_offset": 250190,
+    "asar_offset": 6527456,
+    "excerpt": "ontent,n=t.params,i=(null!=n?n:{}).noLog,o=void 0!==i&&i,s=f.atob(r),a=Buffer.from(s,\"utf16le\"),y?y.Post_EntrypointReturn?(l=!1,h=null,o?[4,process.parentPort.postMessage({cmd:\"log\",data:\"[SDK] *** Encrypted Content ***\"})]:[3,2]):(process.parentPort.postMessage({sessionKey:e,status:500,data:\"[SDK] "
+  },
+  {
+    "path": ".webpack/main/sdk.js",
+    "term": "Post_EntrypointReturn",
+    "source_offset": 250390,
+    "asar_offset": 6527656,
+    "excerpt": "crypted Content ***\"})]:[3,2]):(process.parentPort.postMessage({sessionKey:e,status:500,data:\"[SDK] Post_EntrypointReturn not defined: \".concat(u.default.basename(w))}),[2]):(process.parentPort.postMessage({sessionKey:e,status:500,data:\"[SDK] foreignLib not initialized: \".concat(u.default.basename(w"
+  },
+  {
+    "path": ".webpack/main/sdk.js",
+    "term": "Post_EntrypointReturn",
+    "source_offset": 251024,
+    "asar_offset": 6528290,
+    "excerpt": "ostMessage({cmd:\"log\",data:\"[SDK] Content Length: \".concat(a.length)})];case 7:return c.sent(),[4,y.Post_EntrypointReturn(s)];case 8:return d=c.sent(),m=d.status,b=d.data,1===m?(l=!1,h=p.default.format(m,u.default.basename(w),\"Post_EntrypointReturn\")):(l=!0,h=b),process.parentPort.postMessage({cmd:\""
+  },
+  {
+    "path": ".webpack/main/sdk.js",
+    "term": "Post_EntrypointReturn",
+    "source_offset": 251151,
+    "asar_offset": 6528417,
+    "excerpt": "ase 8:return d=c.sent(),m=d.status,b=d.data,1===m?(l=!1,h=p.default.format(m,u.default.basename(w),\"Post_EntrypointReturn\")):(l=!0,h=b),process.parentPort.postMessage({cmd:\"log\",data:\"[SDK] response result: \".concat(l)}),process.parentPort.postMessage({sessionKey:e,status:l?200:500,data:l?h:{errorCo"
+  },
+  {
+    "path": ".webpack/main/sdk.js",
+    "term": "foreignLib",
+    "source_offset": 250533,
+    "asar_offset": 6527799,
+    "excerpt": "(u.default.basename(w))}),[2]):(process.parentPort.postMessage({sessionKey:e,status:500,data:\"[SDK] foreignLib not initialized: \".concat(u.default.basename(w))}),[2]);case 1:return c.sent(),[3,6];case 2:return a.length>=30720?[4,process.parentPort.postMessage({cmd:\"log\",data:\"[SDK] *** Huge Content "
+  },
+  {
+    "path": ".webpack/main/sdk.js",
+    "term": "utf16le",
+    "source_offset": 98858,
+    "asar_offset": 6376124,
+    "excerpt": "\\s*(['\"])([^'\"]+)\\1/i))?n[2]:null;i&&!function(t,e){const r=T(t),n=T(e);return!r||!n||(\"utf16\"===n?\"utf16le\"===r||\"utf16be\"===r:r===n)}(t.encoding,i)&&k(t,\"XML declaration encoding \"+i+\" does not match detected stream encoding \"+t.encoding.toUpperCase())}}function A(t,e,r){t.textNode&&N(t),_(t,e,r)}"
+  },
+  {
+    "path": ".webpack/main/sdk.js",
+    "term": "utf16le",
+    "source_offset": 250176,
+    "asar_offset": 6527442,
+    "excerpt": "ssionKey,r=t.content,n=t.params,i=(null!=n?n:{}).noLog,o=void 0!==i&&i,s=f.atob(r),a=Buffer.from(s,\"utf16le\"),y?y.Post_EntrypointReturn?(l=!1,h=null,o?[4,process.parentPort.postMessage({cmd:\"log\",data:\"[SDK] *** Encrypted Content ***\"})]:[3,2]):(process.parentPort.postMessage({sessionKey:e,status:50"
+  },
+  {
+    "path": ".webpack/main/sdk.js",
+    "term": "utf16le",
+    "source_offset": 262835,
+    "asar_offset": 6540101,
+    "excerpt": ",Object.keys(n).forEach(function(t){r+=\"\".concat(t,\" = \").concat(n[t],\"\\r\\n\")}))}),_(t,r,{encoding:\"utf16le\"})},e.getKeyNumberByName=function(t,e){for(var r=\"\",n=\"\",i=0;i<e.length;i+=1){var o=e[i].indexOf(t);if(-1!==o){(r=i.toString(16)).length<2&&(r=\"0\".concat(r)),(n=o.toString(16)).length<2&&(n=\"0"
+  },
+  {
+    "path": ".webpack/main/sdk.js",
+    "term": "ArmourySDK.dll",
+    "source_offset": 249852,
+    "asar_offset": 6527118,
+    "excerpt": "147)),m=l(r(50864)),g=d.default.errorCode,y=null,w=u.default.resolve(\"\".concat(m.default.proj,\"/dll/ArmourySDK.dll\")),b=function(){function t(t){var e=this;if(this.transferPostRequest=function(t){return a(e,void 0,void 0,function(){var e,r,n,i,o,s,a,l,h,d,m,b,v;return c(this,function(c){switch(c.lab"
+  },
+  {
+    "path": ".webpack/main/sdk.js",
+    "term": "startService(0)",
+    "source_offset": 252123,
+    "asar_offset": 6529389,
+    "excerpt": "og\",data:\"[SDK] SDK startService: \".concat(e)}),[4,f.sleep(200)]):[3,4];case 2:return i.sent(),[4,y.startService(0)];case 3:return i.sent(),process.parentPort.postMessage({cmd:\"log\",data:\"[SDK] SDK startService finished: \".concat(e)}),t(),[3,5];case 4:r(n),i.label=5;case 5:return[2]}})})})},t){var r"
+  },
+  {
+    "path": ".webpack/main/index.js",
+    "term": "foreignLib",
+    "source_offset": 983751,
+    "asar_offset": 1156465,
+    "excerpt": "nts.length;n++)t[n]=arguments[n];return e.checkServiceAvailable.apply(e,t)}),this.routerRoot.param(\"foreignLib\",function(t,n,i,r){if(\"string\"==typeof r&&!e.safeSegment(r))return logMessage.info(\"[paramValidator] rejected foreignLib\")(),n.status(400).end(\"Invalid foreignLib\");i()}),this.routerRoot.po"
+  },
+  {
+    "path": ".webpack/main/index.js",
+    "term": "foreignLib",
+    "source_offset": 983872,
+    "asar_offset": 1156586,
+    "excerpt": "t,n,i,r){if(\"string\"==typeof r&&!e.safeSegment(r))return logMessage.info(\"[paramValidator] rejected foreignLib\")(),n.status(400).end(\"Invalid foreignLib\");i()}),this.routerRoot.post(\"/:foreignLib\",function(){for(var t=[],n=0;n<arguments.length;n++)t[n]=arguments[n];return e.checkServiceAvailable.app"
+  },
+  {
+    "path": ".webpack/main/index.js",
+    "term": "foreignLib",
+    "source_offset": 983914,
+    "asar_offset": 1156628,
+    "excerpt": "ment(r))return logMessage.info(\"[paramValidator] rejected foreignLib\")(),n.status(400).end(\"Invalid foreignLib\");i()}),this.routerRoot.post(\"/:foreignLib\",function(){for(var t=[],n=0;n<arguments.length;n++)t[n]=arguments[n];return e.checkServiceAvailable.apply(e,s(s([],t,!1),[!0],!1))}),this.routerR"
+  },
+  {
+    "path": ".webpack/main/index.js",
+    "term": "foreignLib",
+    "source_offset": 983957,
+    "asar_offset": 1156671,
+    "excerpt": "ator] rejected foreignLib\")(),n.status(400).end(\"Invalid foreignLib\");i()}),this.routerRoot.post(\"/:foreignLib\",function(){for(var t=[],n=0;n<arguments.length;n++)t[n]=arguments[n];return e.checkServiceAvailable.apply(e,s(s([],t,!1),[!0],!1))}),this.routerRoot.get(\"{*path}\",function(e,t,n){e.headers"
+  },
+  {
+    "path": ".webpack/main/index.js",
+    "term": "utf16le",
+    "source_offset": 26259,
+    "asar_offset": 198973,
+    "excerpt": "o_8859-1\":case\"windows-1252\":case\"iso_8859-1:1987\":case\"cp1252\":case\"x-cp1252\":return r.latin1;case\"utf16le\":case\"utf-16le\":case\"ucs2\":case\"ucs-2\":return r.utf16le;case\"base64\":return r.base64;default:if(void 0===t){t=!0,e=e.toLowerCase();continue}return r.other.bind(e)}}const r={utf8:(e,t)=>{if(0=="
+  },
+  {
+    "path": ".webpack/main/index.js",
+    "term": "utf16le",
+    "source_offset": 26315,
+    "asar_offset": 199029,
+    "excerpt": "cp1252\":case\"x-cp1252\":return r.latin1;case\"utf16le\":case\"utf-16le\":case\"ucs2\":case\"ucs-2\":return r.utf16le;case\"base64\":return r.base64;default:if(void 0===t){t=!0,e=e.toLowerCase();continue}return r.other.bind(e)}}const r={utf8:(e,t)=>{if(0===e.length)return\"\";if(\"string\"==typeof e){if(t<2)return "
+  },
+  {
+    "path": ".webpack/main/index.js",
+    "term": "utf16le",
+    "source_offset": 26652,
+    "asar_offset": 199366,
+    "excerpt": "utf8Slice(0,e.length)},latin1:(e,t)=>0===e.length?\"\":\"string\"==typeof e?e:e.latin1Slice(0,e.length),utf16le:(e,t)=>0===e.length?\"\":(\"string\"==typeof e&&(e=Buffer.from(e,\"latin1\")),e.ucs2Slice(0,e.length)),base64:(e,t)=>0===e.length?\"\":(\"string\"==typeof e&&(e=Buffer.from(e,\"latin1\")),e.base64Slice(0,"
+  },
+  {
+    "path": ".webpack/main/index.js",
+    "term": "utf16le",
+    "source_offset": 57538,
+    "asar_offset": 230252,
+    "excerpt": "g\"==typeof e&&(e=e.toLowerCase()),!([\"hex\",\"utf8\",\"utf-8\",\"ascii\",\"binary\",\"base64\",\"ucs2\",\"ucs-2\",\"utf16le\",\"utf-16le\",\"raw\"].indexOf((e+\"\").toLowerCase())>-1))throw new x(e);return this._writableState.defaultEncoding=e,this},Object.defineProperty(C.prototype,\"writableBuffer\",{enumerable:!1,get:fun"
+  },
+  {
+    "path": ".webpack/main/index.js",
+    "term": "ArmourySDK.dll",
+    "source_offset": 944740,
+    "asar_offset": 1117454,
+    "excerpt": "},s):{deviceType:e,path:\"/\".concat(e,\".dll\")}}else a=\"ArmourySDK\",r={deviceType:\"ArmourySDK\",path:\"/ArmourySDK.dll\"};if(logMessage.setConfigure(a,\"Framework\"),logMessage.setConfigure(a,\"BroadcastEvent\"),r){if(d.default.isWinVerifyTrust&&!d.default.isWinVerifyTrust(p.default.resolve(\"\".concat(pathMap"
+  }
+]

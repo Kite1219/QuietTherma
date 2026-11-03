@@ -1,0 +1,36 @@
+{
+  "archive_source": "C:\\Program Files (x86)\\ASUS\\ArmouryDevice\\resources\\app.asar",
+  "archive_sha256": "36cba23b4640831390f8d1548764d7af42267b03c1a829d0e17ffb84543ec444",
+  "archive_entries": [
+    {
+      "path": ".webpack/main/index.js",
+      "asar_offset": 172714,
+      "size": 1674673,
+      "sha256": "4be18d5257c3c223f4477d4975b44df8611ec52ddbcf5ffc7b5e21633fe3c8bb"
+    },
+    {
+      "path": ".webpack/main/index.js.map",
+      "asar_offset": 1851748,
+      "size": 4425518,
+      "sha256": "9de0328e604e59c1a7391113c53cd2550621b428a38e832a011549dcf216e59e"
+    },
+    {
+      "path": ".webpack/main/sdk.js",
+      "asar_offset": 6277266,
+      "size": 373217,
+      "sha256": "aae5a08075d4eb66ddaae80c28591f5bdd69da949e7ee87a67970345842603bd"
+    },
+    {
+      "path": ".webpack/main/sdk.js.map",
+      "asar_offset": 6650627,
+      "size": 1360061,
+      "sha256": "f59e2823a3a60bb9ba8d1e622fcc21e4816c69dda0980cccb0522e1364a329d7"
+    }
+  ],
+  "tools": {
+    "REA": "6.4.0",
+    "Ghidra": "12.1.4",
+    "ILSpy": "installed local CLI"
+  },
+  "execution": "All vendor artifacts analyzed as inert text/metadata/native code; no vendor DLL entrypoint executed."
+}

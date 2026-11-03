@@ -1,0 +1,14 @@
+{
+  "CollectedUtc": "2026-10-13T19:01:51.0196723Z",
+  "ExecutableBytes": 962560,
+  "WorkingSetBytes": 44851200,
+  "PrivateMemoryBytes": 29650944,
+  "CpuCorePercent": 1.559,
+  "CpuTotalPercent": 0.0974,
+  "LogicalProcessors": 16,
+  "MeasurementSeconds": 5.012,
+  "ClientWidth": 969,
+  "ClientHeight": 449,
+  "Screenshot": "preview.png",
+  "ExitCode": 0
+}

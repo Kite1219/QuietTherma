@@ -1,0 +1,41 @@
+{
+  "collected_utc": "2026-10-13T18:28:46.091828+00:00",
+  "library": "C:\\Windows\\System32\\nvml.dll",
+  "init_return": 0,
+  "handle_return": 0,
+  "name": {
+    "return": 0,
+    "value": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "temperature_c": {
+    "return": 0,
+    "value": 45
+  },
+  "graphics_mhz": {
+    "return": 0,
+    "value": 210
+  },
+  "memory_mhz": {
+    "return": 0,
+    "value": 405
+  },
+  "power_milliwatts": {
+    "return": 0,
+    "value": 3331
+  },
+  "power_limit_milliwatts": {
+    "return": 3,
+    "value": null
+  },
+  "utilization_percent": {
+    "return": 0,
+    "gpu": 0,
+    "memory": 11
+  },
+  "memory_bytes": {
+    "return": 0,
+    "total": 8585740288,
+    "used": 1751093248,
+    "free": 6834647040
+  }
+}

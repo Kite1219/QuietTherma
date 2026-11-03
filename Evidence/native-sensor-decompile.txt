@@ -1,0 +1,131 @@
+SOURCE GPUControlLibrary.dll SHA256 98770675917bcbc9fc236db526f194ea38b40402736cd29c4f53122ef03b5078
+FUNCTION FUN_180022070 @ 180022070
+
+/* WARNING: Function: __chkstk replaced with injection: alloca_probe */
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+int FUN_180022070(longlong param_1,int *param_2)
+
+{
+  double dVar1;
+  double dVar2;
+  int iVar3;
+  undefined8 *puVar4;
+  int *piVar5;
+  int iVar6;
+  ulonglong uVar7;
+  undefined1 auStack_1db8 [32];
+  wchar_t *local_1d98;
+  int local_1d90;
+  int local_1d88;
+  int local_1d80;
+  undefined4 local_1d68;
+  undefined4 uStack_1d64;
+  int iStack_1d60;
+  int iStack_1d5c;
+  int iStack_1d58;
+  undefined4 uStack_1d54;
+  undefined4 uStack_1d50;
+  undefined4 uStack_1d4c;
+  undefined4 local_1d48;
+  undefined1 local_1d44 [8];
+  uint local_1d3c;
+  int local_1d2c [1849];
+  ulonglong local_48;
+  
+  local_48 = DAT_180044140 ^ (ulonglong)auStack_1db8;
+  if (param_2 == (int *)0x0) {
+    iVar3 = -0x7ff8ffa9;
+  }
+  else {
+    piVar5 = *(int **)(param_1 + 0x48);
+    iVar6 = *param_2;
+    if (piVar5 == (int *)0x0) {
+      memset(param_2,0,(longlong)iVar6);
+      local_1d68 = 0x20;
+      uStack_1d64 = 0;
+      iStack_1d60 = 0;
+      iStack_1d5c = 0;
+      iStack_1d58 = 0;
+      uStack_1d54 = 100;
+      uStack_1d50 = 100;
+      uStack_1d4c = 100;
+      FUN_180023800();
+      memset(local_1d44,0,0x1cf4);
+      local_1d48 = 0x31cf8;
+      iVar3 = FUN_180002090(*(undefined8 *)(param_1 + 0x38),&local_1d48);
+      dVar2 = DAT_180038a18;
+      if (iVar3 == 0) {
+        if (local_1d3c != 0) {
+          piVar5 = local_1d2c;
+          uVar7 = (ulonglong)local_1d3c;
+          do {
+            if (piVar5[1] == 1) {
+              if (*piVar5 == 0) {
+                dVar1 = floor((double)(uint)piVar5[7] / dVar2);
+                iStack_1d60 = (int)dVar1;
+                dVar1 = floor((double)(uint)piVar5[10] / dVar2);
+                iStack_1d58 = (int)dVar1;
+                if (iStack_1d58 == 0) {
+                  iStack_1d58 = 0x4b0;
+                }
+              }
+              else if (*piVar5 == 4) {
+                dVar1 = floor((double)(uint)piVar5[7] / dVar2);
+                iStack_1d5c = (int)dVar1;
+              }
+            }
+            piVar5 = piVar5 + 0xb;
+            uVar7 = uVar7 - 1;
+          } while (uVar7 != 0);
+        }
+        if (DAT_180047178 != 0) {
+          local_1d80 = iStack_1d58;
+          local_1d88 = iStack_1d5c;
+          local_1d90 = iStack_1d60;
+          local_1d98 = L"NvidiaDisplayAdapterDevice::GetGPUMaximumInformation";
+          (*(code *)PTR__guard_dispatch_icall_1800315e8)
+                    (DAT_180047178,L"NVidiaDisplay_Class",4,
+                     L"%s, ProcessorFrequency: %d, MemoryFrequency: %d, Voltage: %d");
+        }
+        puVar4 = (undefined8 *)FUN_18002b9cc(0x20);
+        *(undefined8 **)(param_1 + 0x48) = puVar4;
+        *puVar4 = CONCAT44(uStack_1d64,local_1d68);
+        puVar4[1] = CONCAT44(iStack_1d5c,iStack_1d60);
+        puVar4[2] = CONCAT44(uStack_1d54,iStack_1d58);
+        puVar4[3] = CONCAT44(uStack_1d4c,uStack_1d50);
+        piVar5 = *(int **)(param_1 + 0x48);
+        if (piVar5 != (int *)0x0) {
+          iVar3 = *piVar5;
+          if (iVar6 < *piVar5) {
+            iVar3 = iVar6;
+          }
+          if (iVar3 != 0) {
+            memcpy(param_2,piVar5,(longlong)iVar3);
+          }
+          *param_2 = iVar3;
+          return 0;
+        }
+      }
+      if (DAT_180047178 != 0) {
+        local_1d98 = L"NvidiaDisplayAdapterDevice::GetGPUMaximumInformation";
+        local_1d90 = iVar3;
+        (*(code *)PTR__guard_dispatch_icall_1800315e8)
+                  (DAT_180047178,L"NVidiaDisplay_Class",4,L"%s, Failed result: %d");
+      }
+    }
+    else {
+      if (*piVar5 <= iVar6) {
+        iVar6 = *piVar5;
+      }
+      if (iVar6 != 0) {
+        memcpy(param_2,piVar5,(longlong)iVar6);
+      }
+      *param_2 = iVar6;
+      iVar3 = 0;
+    }
+  }
+  return iVar3;
+}
+
+

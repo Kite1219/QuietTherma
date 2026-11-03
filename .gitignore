@@ -1,0 +1,6 @@
+/target/
+/settings.ini
+/settings.ini.tmp
+/QuietTherma.exe
+*.o
+*.obj

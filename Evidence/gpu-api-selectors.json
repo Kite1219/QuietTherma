@@ -1,0 +1,97 @@
+{
+  "source": "C:\\Program Files\\ASUS\\Armoury Crate Service\\SystemDevicePlugin\\GPUControlLibrary.dll",
+  "sha256": "98770675917bcbc9fc236db526f194ea38b40402736cd29c4f53122ef03b5078",
+  "selector_immediate_matches": [
+    {
+      "query_interface_selector": "0x465f9bcf",
+      "label": "voltage API used successfully by project",
+      "file_offset": "0x1407",
+      "rva": "0x2007"
+    },
+    {
+      "query_interface_selector": "0x465f9bcf",
+      "label": "voltage API used successfully by project",
+      "file_offset": "0x143e",
+      "rva": "0x203e"
+    },
+    {
+      "query_interface_selector": "0x465f9bcf",
+      "label": "voltage API used successfully by project",
+      "file_offset": "0x1463",
+      "rva": "0x2063"
+    },
+    {
+      "query_interface_selector": "0x6ff81213",
+      "label": "Pstates20",
+      "file_offset": "0x14d7",
+      "rva": "0x20d7"
+    },
+    {
+      "query_interface_selector": "0x6ff81213",
+      "label": "Pstates20",
+      "file_offset": "0x150e",
+      "rva": "0x210e"
+    },
+    {
+      "query_interface_selector": "0x6ff81213",
+      "label": "Pstates20",
+      "file_offset": "0x1533",
+      "rva": "0x2133"
+    },
+    {
+      "query_interface_selector": "0xe3640a56",
+      "label": "thermal",
+      "file_offset": "0x174e",
+      "rva": "0x234e"
+    },
+    {
+      "query_interface_selector": "0xe3640a56",
+      "label": "thermal",
+      "file_offset": "0x1785",
+      "rva": "0x2385"
+    },
+    {
+      "query_interface_selector": "0xe3640a56",
+      "label": "thermal",
+      "file_offset": "0x17ac",
+      "rva": "0x23ac"
+    },
+    {
+      "query_interface_selector": "0xdcb616c3",
+      "label": "clocks",
+      "file_offset": "0x1d17",
+      "rva": "0x2917"
+    },
+    {
+      "query_interface_selector": "0xdcb616c3",
+      "label": "clocks",
+      "file_offset": "0x1d4e",
+      "rva": "0x294e"
+    },
+    {
+      "query_interface_selector": "0xdcb616c3",
+      "label": "clocks",
+      "file_offset": "0x1d73",
+      "rva": "0x2973"
+    },
+    {
+      "query_interface_selector": "0x60ded2ed",
+      "label": "dynamic utilization",
+      "file_offset": "0x1677",
+      "rva": "0x2277"
+    },
+    {
+      "query_interface_selector": "0x60ded2ed",
+      "label": "dynamic utilization",
+      "file_offset": "0x16ae",
+      "rva": "0x22ae"
+    },
+    {
+      "query_interface_selector": "0x60ded2ed",
+      "label": "dynamic utilization",
+      "file_offset": "0x16d3",
+      "rva": "0x22d3"
+    }
+  ],
+  "limitation": "Immediate constants authenticate selector presence; native call-flow excerpts establish actual getter usage."
+}

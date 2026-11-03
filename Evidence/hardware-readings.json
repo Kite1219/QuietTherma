@@ -1,0 +1,41 @@
+{
+  "CollectedUtc": "2026-10-13T18:28:19.8704786Z",
+  "CPU": {
+    "Name": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "NumberOfCores": 10,
+    "NumberOfLogicalProcessors": 16,
+    "MaxClockSpeed": 2400,
+    "CurrentClockSpeed": 2400
+  },
+  "GPU": [
+    {
+      "Name": "Intel(R) UHD Graphics",
+      "DriverVersion": "32.0.101.6790"
+    },
+    {
+      "Name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "DriverVersion": "32.0.16.1088"
+    }
+  ],
+  "RAM": [
+    {
+      "Capacity": 17179869184,
+      "Speed": 3200,
+      "ConfiguredClockSpeed": 3200
+    },
+    {
+      "Capacity": 17179869184,
+      "Speed": 3200,
+      "ConfiguredClockSpeed": 3200
+    }
+  ],
+  "CPUPerformance": {
+    "PercentProcessorTime": 18,
+    "PercentProcessorPerformance": 116,
+    "ProcessorFrequency": 1808
+  },
+  "ACPIZoneNotCpuDie": {
+    "Temperature": 301,
+    "HighPrecisionTemperature": 3010
+  }
+}

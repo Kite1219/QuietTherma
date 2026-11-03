@@ -1,0 +1,122 @@
+{
+  "evidence_id": "ev_b909d60b275e214185e5e03ae395db2abda3f86a335ddf62382a52980d783662",
+  "subject": {
+    "name": "C:\\Program Files\\ASUS\\Armoury Crate Service\\SystemDevicePlugin\\CPUControlLibrary.dll",
+    "digest": {
+      "sha256": "b09f74780daf81e8ccdff8184dd0e53e1fc683520003a24273957faa039758ba"
+    },
+    "format": "pe",
+    "architecture": "x86_64",
+    "local_path": "C:\\Program Files\\ASUS\\Armoury Crate Service\\SystemDevicePlugin\\CPUControlLibrary.dll"
+  },
+  "methods": [
+    {
+      "name": "?A0x28b1fbff.??__Eg_temperatureATKIDs@@YMXXZ",
+      "token": "0x06000015",
+      "rva": "0x1000",
+      "method_file_offset": "0x400",
+      "body_status": "present",
+      "il_sha256": "4b1be559c39935d9b8ec61d77a722aa272c25f263ac03e0ef25505756bc8b4da",
+      "il_size": 129,
+      "constant_anchors": [
+        {
+          "il_offset": 8,
+          "opcode": "ldc.i4",
+          "operand_kind": "constant",
+          "operand": "1179796"
+        }
+      ]
+    },
+    {
+      "name": "GetTemperature",
+      "token": "0x06000018",
+      "rva": "0x3934",
+      "method_file_offset": "0x2d34",
+      "body_status": "present",
+      "il_sha256": "5b12033a1adc5a13b6daf9f65febd681d7da11f4b18d17ce5a7dbec3e97ce129",
+      "il_size": 166,
+      "constant_anchors": [
+        {
+          "il_offset": 106,
+          "opcode": "ldc.i4",
+          "operand_kind": "constant",
+          "operand": "65535"
+        }
+      ]
+    },
+    {
+      "name": "?A0x28b1fbff.??__Eg_voltageATKIDs@@YMXXZ",
+      "token": "0x06000019",
+      "rva": "0x10ac",
+      "method_file_offset": "0x4ac",
+      "body_status": "present",
+      "il_sha256": "c5099e6d84756c058c05a2ead3bde8c1bf26d180cc8bbd619a95d7bcd9ea91f7",
+      "il_size": 129,
+      "constant_anchors": [
+        {
+          "il_offset": 8,
+          "opcode": "ldc.i4",
+          "operand_kind": "constant",
+          "operand": "1179769"
+        }
+      ]
+    },
+    {
+      "name": "GetVoltage",
+      "token": "0x0600001b",
+      "rva": "0x3a34",
+      "method_file_offset": "0x2e34",
+      "body_status": "present",
+      "il_sha256": "77bd1713a55699c9ea82f4e3a2ff6d69a1a62f8b2640433278d232cdbe981e68",
+      "il_size": 166,
+      "constant_anchors": [
+        {
+          "il_offset": 106,
+          "opcode": "ldc.i4",
+          "operand_kind": "constant",
+          "operand": "65535"
+        }
+      ]
+    },
+    {
+      "name": "AmdProcessorDevice.RefreshCPUCurrentInformation",
+      "token": "0x06000078",
+      "rva": "0x6848",
+      "method_file_offset": "0x5c48",
+      "body_status": "present",
+      "il_sha256": "4a6c014d2baa9b24ce5f6cc792dd09bfa81d88bb8d0d363045ebf7c2492cbcf0",
+      "il_size": 611,
+      "constant_anchors": []
+    },
+    {
+      "name": "BaseProcessorDevice.RefreshCPUCurrentInformation",
+      "token": "0x060000de",
+      "rva": "0x732c",
+      "method_file_offset": "0x672c",
+      "body_status": "present",
+      "il_sha256": "84a0936ff1fba6d2811d094757231685673447aed2170738872305076026a316",
+      "il_size": 2,
+      "constant_anchors": []
+    },
+    {
+      "name": "IntelProcessorDevice.RefreshCPUCurrentInformation",
+      "token": "0x060000f8",
+      "rva": "0x97ec",
+      "method_file_offset": "0x8bec",
+      "body_status": "present",
+      "il_sha256": "9993440cc644205f6ddef4285454d983a2d7f557d3e0ef2081bcb49ca1cadb61",
+      "il_size": 934,
+      "constant_anchors": []
+    },
+    {
+      "name": "armoury_crate.service.Do_IOC_GetValue",
+      "token": "0x060001f8",
+      "rva": "0x17180",
+      "method_file_offset": "0x0",
+      "body_status": "partial",
+      "il_sha256": null,
+      "il_size": 0,
+      "constant_anchors": []
+    }
+  ]
+}

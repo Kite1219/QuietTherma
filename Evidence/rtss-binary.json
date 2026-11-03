@@ -1,0 +1,16 @@
+{
+  "binary": "D:\\RivaTuner Statistics Server\\DesktopOverlayHost64.exe",
+  "sha256": "0ba9dc1c4a71e9f779060aeb5e27b2d6ebd19cfb6a8978ca807094be9661d5e3",
+  "image_base": "0x140000000",
+  "window_imports": {
+    "0x14000d268": "USER32.dll!SetLayeredWindowAttributes"
+  },
+  "direct_iat_calls": [
+    {
+      "call_va": "0x1400047c2",
+      "iat_va": "0x14000d268",
+      "import": "USER32.dll!SetLayeredWindowAttributes",
+      "preceding_bytes": "44 0f b6 81 40 01 00 00 33 ff 39 b9 38 01 00 00 44 8b cf 8b 91 3c 01 00 00 48 8b d9 48 8b 49 40 41 0f 95 c1 41 83 c1 02 ff 15 a0 8a 00 00"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "cpu_name":"13th Gen Intel(R) Core(TM) i7-13620H",
+  "gpu_name":"NVIDIA GeForce RTX 4070 Laptop GPU",
+  "cpu_frequency_mhz":1596.00,
+  "cpu_usage_percent":5.00,
+  "memory_frequency_mts":3200.00,
+  "cpu_temperature_c":55.00,
+  "cpu_voltage_mv":null,
+  "gpu_frequency_mhz":210.00,
+  "gpu_usage_percent":0.00,
+  "gpu_memory_frequency_mhz":405.00,
+  "gpu_temperature_c":44.00,
+  "gpu_voltage_mv":620.00,
+  "gpu_max_tgp_w":120.00,
+  "status":"Live · 1 second refresh · ASUS CPU temperature active · CPU voltage unavailable"
+}
+
+ASUS CPU sensors require Run as administrator (WMI access denied)
+NVIDIA NVML: NVIDIA GeForce RTX 4070 Laptop GPU; maximum supported TGP: 120 W; last read error: none
+NVIDIA NVAPI live voltage getter 0x465F9BCF, version 0x0001004C: 620000 microvolts / 620.000 mV; error: none
+NVAPI read APIs also found in ASUS GPU library: clocks 0xDCB616C3 available=true, thermal 0xE3640A56 available=true, utilization 0x60DED2ED available=true; read errors: none
+ASUS native ATKACPI DSTS reader; IOCTL 0x0022240C; no firmware write methods
+CPU temperature ID 0x00120094: raw=Some("0x00010037"), present=true, error=none
+CPU voltage ID 0x00120079: raw=None, repeated query enabled=false, error=ASUS DSTS 0x00120079 failed (Windows error 1)

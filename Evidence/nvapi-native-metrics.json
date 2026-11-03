@@ -1,0 +1,77 @@
+{
+  "collected_utc": "2026-10-13T18:47:31.514663+00:00",
+  "sizes": {
+    "Clocks": 264,
+    "Thermal": 68,
+    "Usage": 72
+  },
+  "api_source": "https://raw.githubusercontent.com/NVIDIA/nvapi/main/nvapi.h",
+  "initialization": 0,
+  "enumeration": 0,
+  "gpu_count": 1,
+  "clocks": {
+    "return": 0,
+    "version": "0x00020108",
+    "graphics": {
+      "present": 1,
+      "khz": 210000
+    },
+    "memory": {
+      "present": 1,
+      "khz": 405000
+    }
+  },
+  "thermal": {
+    "return": 0,
+    "version": "0x00010044",
+    "count": 1,
+    "sensors": [
+      {
+        "controller": 1,
+        "minimum_c": 0,
+        "maximum_c": 141,
+        "current_c": 49,
+        "target": 1
+      }
+    ]
+  },
+  "utilization": {
+    "return": 0,
+    "version": "0x00010048",
+    "domains": [
+      {
+        "present": 1,
+        "percent": 1
+      },
+      {
+        "present": 1,
+        "percent": 8
+      },
+      {
+        "present": 1,
+        "percent": 0
+      },
+      {
+        "present": 1,
+        "percent": 0
+      },
+      {
+        "present": 0,
+        "percent": 0
+      },
+      {
+        "present": 0,
+        "percent": 0
+      },
+      {
+        "present": 0,
+        "percent": 0
+      },
+      {
+        "present": 0,
+        "percent": 0
+      }
+    ]
+  },
+  "unload": 0
+}

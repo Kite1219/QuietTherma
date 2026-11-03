@@ -1,0 +1,31 @@
+{
+  "collected_utc": "2026-10-13T18:51:37.493544+00:00",
+  "device_path": "\\\\.\\ATKACPI",
+  "requested_access": "GENERIC_READ | GENERIC_WRITE",
+  "operation": "Read-only DSTS query only",
+  "ioctl": "0x0022240c",
+  "selector": "0x53545344",
+  "input_size": 12,
+  "output_size": 1024,
+  "open_success": true,
+  "readings": {
+    "cpu_temperature_c": {
+      "device_id": "0x00120094",
+      "ioctl_success": true,
+      "windows_error": null,
+      "bytes_returned": 1024,
+      "raw": "0x0001003a",
+      "presence_bit": true,
+      "value": 58
+    },
+    "cpu_voltage_mv": {
+      "device_id": "0x00120079",
+      "ioctl_success": false,
+      "windows_error": 1,
+      "bytes_returned": 0,
+      "raw": null,
+      "presence_bit": false,
+      "value": null
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "initialization": 0,
+  "handle": 0,
+  "nvmlDeviceGetPowerManagementLimit": {
+    "return": 3,
+    "milliwatts": null
+  },
+  "nvmlDeviceGetPowerManagementDefaultLimit": {
+    "return": 0,
+    "milliwatts": 80000
+  },
+  "nvmlDeviceGetEnforcedPowerLimit": {
+    "return": 0,
+    "milliwatts": 95973
+  },
+  "nvmlDeviceGetPowerManagementLimitConstraints": {
+    "return": 0,
+    "min_milliwatts": 5000,
+    "max_milliwatts": 120000
+  }
+}

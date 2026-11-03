@@ -1,0 +1,33 @@
+  16: let foreignSDKPath: string = path.resolve(`${pathMapping.proj}/dll/ArmourySDK.dll`);
+
+  38:     public transferPostRequest = async (input: any) => {
+  39:         const { sessionKey, content, params } = input;
+  40:         const { noLog = false } = params ?? {};
+  41:         const xmlContent = utility.atob(content);
+  42:         const fileBuffer = Buffer.from(xmlContent, 'utf16le');
+
+  88:         const { status, data } = await foreignLib.Post_EntrypointReturn(xmlContent);
+  89: 
+  90:         if (status === 1) {
+  91:             result = false;
+  92:             response = util.format(status, path.basename(foreignSDKPath), 'Post_EntrypointReturn');
+  93:         } else {
+  94:             result = true;
+  95:             response = data;
+  96:         }
+
+ 124:             await utility.sleep(200);
+ 125: 
+ 126:             try {
+ 127:                 foreignLib = new addon.Library(foreignSDKPath);
+
+ 137:             if (foreignLib?.startService) {
+ 138:                 process.parentPort.postMessage({
+ 139:                     cmd: 'log',
+ 140:                     data: `[SDK] SDK startService: ${fileName}`,
+ 141:                 });
+ 142: 
+ 143:                 await utility.sleep(200);
+ 144: 
+ 145:                 await foreignLib.startService(0);
+

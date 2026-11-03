@@ -1,0 +1,167 @@
+
+temperature-map (ILSpy generated -Module-.cs)
+ 1261: 	internal unsafe static void _003FA0x28b1fbff_002E_003F_003F__Eg_temperatureATKIDs_0040_0040YMXXZ()
+ 1262: 	{
+ 1263: 		//IL_003a: Expected I, but got I8
+ 1264: 		//IL_0059: Expected I, but got I8
+ 1265: 		System.Runtime.CompilerServices.Unsafe.SkipInit(out _0024ArrayType_0024_0024_0024BY00U_003F_0024pair_0040_0024_0024CBKK_0040std_0040_0040 obj);
+ 1266: 		*(int*)(&obj) = 0;
+ 1267: 		System.Runtime.CompilerServices.Unsafe.As<_0024ArrayType_0024_0024_0024BY00U_003F_0024pair_0040_0024_0024CBKK_0040std_0040_0040, int>(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj, 4)) = 1179796;
+ 1268: 		System.Runtime.CompilerServices.Unsafe.SkipInit(out initializer_list_003Cstd_003A_003Apair_003Cunsigned_0020long_0020const_0020_002Cunsigned_0020long_003E_0020_003E obj2);
+ 1269: 		*(long*)(&obj2) = (nint)(&obj);
+ 1270: 		System.Runtime.CompilerServices.Unsafe.As<initializer_list_003Cstd_003A_003Apair_003Cunsigned_0020long_0020const_0020_002Cunsigned_0020long_003E_0020_003E, long>(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 8)) = (nint)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj, 8));
+ 1271: 		initializer_list_003Cstd_003A_003Apair_003Cunsigned_0020long_0020const_0020_002Cunsigned_0020long_003E_0020_003E obj3 = obj2;
+ 1272: 		System.Runtime.CompilerServices.Unsafe.SkipInit(out _Uhash_compare_003Cunsigned_0020long_002Cstd_003A_003Ahash_003Cunsigned_0020long_003E_002Cstd_003A_003Aequal_to_003Cunsigned_0020long_003E_0020_003E obj4);
+
+temperature-read (ILSpy generated -Module-.cs)
+ 1409: 			___CxxCallUnwindDtor((delegate*<void*, void>)(delegate*<function_003Cvoid_0020__cdecl_0028unsigned_0020long_0029_003E*, void>)(&std_002Efunction_003Cvoid_0020__cdecl_0028unsigned_0020long_0029_003E_002E_007Bdtor_007D), pThis);
+ 1410: 			throw;
+ 1411: 		}
+ 1412: 		try
+ 1413: 		{
+ 1414: 			uint num2 = 0u;
+ 1415: 			if (armoury_crate_002Eservice_002EDo_IOC_GetValue(num, &num2, 65535u))
+ 1416: 			{
+ 1417: 				std_002E_Func_class_003Cvoid_002Cunsigned_0020long_003E_002E_0028_0029((_Func_class_003Cvoid_002Cunsigned_0020long_003E*)(&obj), num2);
+ 1418: 				goto IL_0090;
+ 1419: 			}
+ 1420: 		}
+ 1421: 		catch
+ 1422: 		{
+
+voltage-map (ILSpy generated -Module-.cs)
+ 1434: 	internal unsafe static void _003FA0x28b1fbff_002E_003F_003F__Eg_voltageATKIDs_0040_0040YMXXZ()
+ 1435: 	{
+ 1436: 		//IL_003a: Expected I, but got I8
+ 1437: 		//IL_0059: Expected I, but got I8
+ 1438: 		System.Runtime.CompilerServices.Unsafe.SkipInit(out _0024ArrayType_0024_0024_0024BY00U_003F_0024pair_0040_0024_0024CBKK_0040std_0040_0040 obj);
+ 1439: 		*(int*)(&obj) = 0;
+ 1440: 		System.Runtime.CompilerServices.Unsafe.As<_0024ArrayType_0024_0024_0024BY00U_003F_0024pair_0040_0024_0024CBKK_0040std_0040_0040, int>(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj, 4)) = 1179769;
+ 1441: 		System.Runtime.CompilerServices.Unsafe.SkipInit(out initializer_list_003Cstd_003A_003Apair_003Cunsigned_0020long_0020const_0020_002Cunsigned_0020long_003E_0020_003E obj2);
+ 1442: 		*(long*)(&obj2) = (nint)(&obj);
+ 1443: 		System.Runtime.CompilerServices.Unsafe.As<initializer_list_003Cstd_003A_003Apair_003Cunsigned_0020long_0020const_0020_002Cunsigned_0020long_003E_0020_003E, long>(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj2, 8)) = (nint)System.Runtime.CompilerServices.Unsafe.AsPointer(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref obj, 8));
+ 1444: 		initializer_list_003Cstd_003A_003Apair_003Cunsigned_0020long_0020const_0020_002Cunsigned_0020long_003E_0020_003E obj3 = obj2;
+ 1445: 		System.Runtime.CompilerServices.Unsafe.SkipInit(out _Uhash_compare_003Cunsigned_0020long_002Cstd_003A_003Ahash_003Cunsigned_0020long_003E_002Cstd_003A_003Aequal_to_003Cunsigned_0020long_003E_0020_003E obj4);
+
+voltage-read (ILSpy generated -Module-.cs)
+ 1564: 			___CxxCallUnwindDtor((delegate*<void*, void>)(delegate*<function_003Cvoid_0020__cdecl_0028unsigned_0020long_0029_003E*, void>)(&std_002Efunction_003Cvoid_0020__cdecl_0028unsigned_0020long_0029_003E_002E_007Bdtor_007D), pThis);
+ 1565: 			throw;
+ 1566: 		}
+ 1567: 		try
+ 1568: 		{
+ 1569: 			uint num2 = 0u;
+ 1570: 			if (armoury_crate_002Eservice_002EDo_IOC_GetValue(num, &num2, 65535u))
+ 1571: 			{
+ 1572: 				std_002E_Func_class_003Cvoid_002Cunsigned_0020long_003E_002E_0028_0029((_Func_class_003Cvoid_002Cunsigned_0020long_003E*)(&obj), num2);
+ 1573: 				goto IL_0090;
+ 1574: 			}
+ 1575: 		}
+ 1576: 		catch
+ 1577: 		{
+
+raw-voltage-copy (ILSpy generated -Module-.cs)
+ 2689: 	internal unsafe static void std_002E_Func_impl_no_alloc_003C_003Clambda_0cb6e141b28134b548e96966d75e26a7_003E_002Cvoid_002Cunsigned_0020long_003E_002E_Do_call(_003F_0024_Func_impl_no_alloc_0040V_003Clambda_0cb6e141b28134b548e96966d75e26a7_003E_0040_0040XK* P_0, uint* _003C_Args_0_003E)
+ 2690: 	{
+ 2691: 		*(uint*)(*(ulong*)((ulong)(nint)P_0 + 8uL)) = *_003C_Args_0_003E;
+ 2692: 	}
+ 2693: 
+
+raw-temperature-copy (ILSpy generated -Module-.cs)
+ 2730: 	internal unsafe static void std_002E_Func_impl_no_alloc_003C_003Clambda_03c0c2c36ae8fdf5a27a04782bac6741_003E_002Cvoid_002Cunsigned_0020long_003E_002E_Do_call(_003F_0024_Func_impl_no_alloc_0040V_003Clambda_03c0c2c36ae8fdf5a27a04782bac6741_003E_0040_0040XK* P_0, uint* _003C_Args_0_003E)
+ 2731: 	{
+ 2732: 		*(uint*)(*(ulong*)((ulong)(nint)P_0 + 8uL)) = *_003C_Args_0_003E;
+ 2733: 	}
+ 2734: 
+
+AMD-PDH-read (ILSpy generated -Module-.cs)
+ 3660: 			PdhOpenQueryW(null, 0uL, (void**)ptr);
+ 3661: 			ulong num = *(ulong*)ptr;
+ 3662: 			if (num != 0L)
+ 3663: 			{
+ 3664: 				PdhAddEnglishCounterW((void*)num, (char*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref _003F_003F_C_0040_1GO_0040PJAHHJMK_0040_003F_0024AA_003F2_003F_0024AAP_003F_0024AAr_003F_0024AAo_003F_0024AAc_003F_0024AAe_003F_0024AAs_003F_0024AAs_003F_0024AAo_003F_0024AAr_003F_0024AA_003F5_003F_0024AAI_003F_0024AAn_003F_0024AAf_003F_0024AAo_0040), 0uL, (void**)((ulong)(nint)P_0 + 280uL));
+ 3665: 				PdhAddEnglishCounterW((void*)(*(ulong*)ptr), (char*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref _003F_003F_C_0040_1GG_0040NKHPBMBM_0040_003F_0024AA_003F2_003F_0024AAP_003F_0024AAr_003F_0024AAo_003F_0024AAc_003F_0024AAe_003F_0024AAs_003F_0024AAs_003F_0024AAo_003F_0024AAr_003F_0024AA_003F5_003F_0024AAI_003F_0024AAn_003F_0024AAf_003F_0024AAo_0040), 0uL, (void**)((ulong)(nint)P_0 + 288uL));
+ 3666: 			}
+ 3667: 		}
+ 3668: 		int num2 = -2147467259;
+ 3669: 		ulong num3 = *(ulong*)ptr;
+ 3670: 		if (num3 != 0L)
+ 3671: 		{
+ 3672: 			num2 = ((PdhCollectQueryData((void*)num3) != 0) ? num2 : 0);
+ 3673: 		}
+ 3674: 		double num4 = 0.0;
+ 3675: 		ulong num5 = *(ulong*)((ulong)(nint)P_0 + 280uL);
+ 3676: 		if (num5 != 0L)
+ 3677: 		{
+ 3678: 			System.Runtime.CompilerServices.Unsafe.SkipInit(out _PDH_FMT_COUNTERVALUE pDH_FMT_COUNTERVALUE);
+ 3679: 			// IL initblk instruction
+ 3680: 			System.Runtime.CompilerServices.Unsafe.InitBlockUnaligned(ref pDH_FMT_COUNTERVALUE, 0, 16);
+ 3681: 			num4 = ((PdhGetFormattedCounterValue((void*)num5, 512u, null, &pDH_FMT_COUNTERVALUE) != 0) ? 0.0 : System.Runtime.CompilerServices.Unsafe.As<_PDH_FMT_COUNTERVALUE, double>(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref pDH_FMT_COUNTERVALUE, 8)));
+ 3682: 		}
+ 3683: 		*(int*)((ulong)(nint)P_0 + 244uL) = (int)round((double)AmdProcessorDevice_002EGetBaseClockSpeed((AmdProcessorDevice*)((ulong)(nint)P_0 - 16uL)) * (num4 / 100.0));
+ 3684: 		ulong num6 = *(ulong*)((ulong)(nint)P_0 + 288uL);
+ 3685: 		if (num6 != 0L)
+ 3686: 		{
+ 3687: 			System.Runtime.CompilerServices.Unsafe.SkipInit(out _PDH_FMT_COUNTERVALUE pDH_FMT_COUNTERVALUE2);
+ 3688: 			// IL initblk instruction
+ 3689: 			System.Runtime.CompilerServices.Unsafe.InitBlockUnaligned(ref pDH_FMT_COUNTERVALUE2, 0, 16);
+ 3690: 			if (PdhGetFormattedCounterValue((void*)num6, 512u, null, &pDH_FMT_COUNTERVALUE2) == 0)
+ 3691: 			{
+ 3692: 				*(int*)((ulong)(nint)P_0 + 256uL) = (int)System.Runtime.CompilerServices.Unsafe.As<_PDH_FMT_COUNTERVALUE, double>(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref pDH_FMT_COUNTERVALUE2, 8));
+ 3693: 			}
+ 3694: 			else
+ 3695: 			{
+ 3696: 				*(int*)((ulong)(nint)P_0 + 256uL) = 0;
+ 3697: 			}
+ 3698: 		}
+ 3699: 		if (*(int*)((ulong)(nint)P_0 + 256uL) > 100)
+ 3700: 		{
+ 3701: 			*(int*)((ulong)(nint)P_0 + 256uL) = 100;
+ 3702: 		}
+ 3703: 		uint num7 = 0u;
+
+Intel-PDH-read (ILSpy generated -Module-.cs)
+ 6881: 			PdhOpenQueryW(null, 0uL, (void**)ptr);
+ 6882: 			ulong num = *(ulong*)ptr;
+ 6883: 			if (num != 0L)
+ 6884: 			{
+ 6885: 				PdhAddEnglishCounterW((void*)num, (char*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref _003F_003F_C_0040_1GO_0040PJAHHJMK_0040_003F_0024AA_003F2_003F_0024AAP_003F_0024AAr_003F_0024AAo_003F_0024AAc_003F_0024AAe_003F_0024AAs_003F_0024AAs_003F_0024AAo_003F_0024AAr_003F_0024AA_003F5_003F_0024AAI_003F_0024AAn_003F_0024AAf_003F_0024AAo_0040), 0uL, (void**)((ulong)(nint)P_0 + 280uL));
+ 6886: 				PdhAddEnglishCounterW((void*)(*(ulong*)ptr), (char*)System.Runtime.CompilerServices.Unsafe.AsPointer(ref _003F_003F_C_0040_1GG_0040NKHPBMBM_0040_003F_0024AA_003F2_003F_0024AAP_003F_0024AAr_003F_0024AAo_003F_0024AAc_003F_0024AAe_003F_0024AAs_003F_0024AAs_003F_0024AAo_003F_0024AAr_003F_0024AA_003F5_003F_0024AAI_003F_0024AAn_003F_0024AAf_003F_0024AAo_0040), 0uL, (void**)((ulong)(nint)P_0 + 288uL));
+ 6887: 			}
+ 6888: 		}
+ 6889: 		int num2 = -2147467259;
+ 6890: 		ulong num3 = *(ulong*)ptr;
+ 6891: 		if (num3 != 0L)
+ 6892: 		{
+ 6893: 			num2 = ((PdhCollectQueryData((void*)num3) != 0) ? num2 : 0);
+ 6894: 		}
+ 6895: 		double num4 = 0.0;
+ 6896: 		ulong num5 = *(ulong*)((ulong)(nint)P_0 + 280uL);
+ 6897: 		if (num5 != 0L)
+ 6898: 		{
+ 6899: 			System.Runtime.CompilerServices.Unsafe.SkipInit(out _PDH_FMT_COUNTERVALUE pDH_FMT_COUNTERVALUE);
+ 6900: 			// IL initblk instruction
+ 6901: 			System.Runtime.CompilerServices.Unsafe.InitBlockUnaligned(ref pDH_FMT_COUNTERVALUE, 0, 16);
+ 6902: 			num4 = ((PdhGetFormattedCounterValue((void*)num5, 512u, null, &pDH_FMT_COUNTERVALUE) != 0) ? 0.0 : System.Runtime.CompilerServices.Unsafe.As<_PDH_FMT_COUNTERVALUE, double>(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref pDH_FMT_COUNTERVALUE, 8)));
+ 6903: 		}
+ 6904: 		IntelProcessorDevice* ptr2 = (IntelProcessorDevice*)((ulong)(nint)P_0 - 16uL);
+ 6905: 		*(int*)((ulong)(nint)P_0 + 244uL) = (int)round((double)IntelProcessorDevice_002EGetBaseClockSpeed(ptr2) * (num4 / 100.0));
+ 6906: 		ulong num6 = *(ulong*)((ulong)(nint)P_0 + 288uL);
+ 6907: 		if (num6 != 0L)
+ 6908: 		{
+ 6909: 			System.Runtime.CompilerServices.Unsafe.SkipInit(out _PDH_FMT_COUNTERVALUE pDH_FMT_COUNTERVALUE2);
+ 6910: 			// IL initblk instruction
+ 6911: 			System.Runtime.CompilerServices.Unsafe.InitBlockUnaligned(ref pDH_FMT_COUNTERVALUE2, 0, 16);
+ 6912: 			if (PdhGetFormattedCounterValue((void*)num6, 512u, null, &pDH_FMT_COUNTERVALUE2) == 0)
+ 6913: 			{
+ 6914: 				*(int*)((ulong)(nint)P_0 + 256uL) = (int)System.Runtime.CompilerServices.Unsafe.As<_PDH_FMT_COUNTERVALUE, double>(ref System.Runtime.CompilerServices.Unsafe.AddByteOffset(ref pDH_FMT_COUNTERVALUE2, 8));
+ 6915: 			}
+ 6916: 			else
+ 6917: 			{
+ 6918: 				*(int*)((ulong)(nint)P_0 + 256uL) = 0;
+ 6919: 			}
+ 6920: 		}
+ 6921: 		if (*(int*)((ulong)(nint)P_0 + 256uL) > 100)
+ 6922: 		{
+ 6923: 			*(int*)((ulong)(nint)P_0 + 256uL) = 100;
+ 6924: 		}
+ 6925: 		uint num7 = 0u;
