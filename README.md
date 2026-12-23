@@ -4,7 +4,7 @@ Private source repository and restore backup for my lightweight native Rust moni
 
 ## Download and restore
 
-Download [QuietTherma-backup-2026-11-03.zip](QuietTherma-backup-2026-11-03.zip), choose **Extract All**, and open `QuietTherma.exe` inside the extracted folder. Keep the whole folder together: FPS monitoring uses the included `helpers/PresentMon.exe`.
+Download [QuietTherma-backup-2026-12-23.zip](QuietTherma-backup-2026-12-23.zip), choose **Extract All**, and open `QuietTherma.exe` inside the extracted folder. Keep the whole folder together: FPS monitoring uses the included `helpers/PresentMon.exe`.
 
 The ZIP includes the ready-to-run executable, source, licenses, and saved settings. After resetting Windows, install the ASUS System Control Interface and NVIDIA drivers for the laptop, accept the app's administrator prompt, and re-enable **General → Start with Windows** if wanted. The Windows startup task is not restored by extracting the ZIP.
 
@@ -31,4 +31,4 @@ Copy the `helpers` folder beside `target/release/quiettherma.exe` for FPS monito
 
 Local preferences are stored in `settings.ini` beside the executable and ignored by Git. The dated restore ZIP preserves the preferences from that backup. See `SHA256SUMS.txt` for its checksum.
 
-Future updates should commit changes to these source files and provide an updated ready-to-run ZIP. This repository does not automatically sync changes made on the laptop. The current restore snapshot is dated November 3, 2026.
+Future updates should commit changes to these source files and provide an updated ready-to-run ZIP. This repository does not automatically sync changes made on the laptop. The current restore snapshot is dated December 23, 2026.

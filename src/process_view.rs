@@ -48,14 +48,15 @@ unsafe fn draw(h:H,dc:H,v:&View){unsafe{
   if i>0{text(dc,v.theme.body,0xeee9e6,&totals[i],area(48,80),0x26);}
   let name=if i==v.sort{format!("{name} {}",if v.descending{"↓"}else{"↑"})}else{name.to_string()};
   text(dc,v.theme.label,if i==v.sort{0x7ed8ee}else{0xada39b},&name,area(80,112),0x24|if i>0{2}else{0});
- } let row_height=s(30);let first=s(112);let bottom=r.bottom-s(30);let count=((bottom-first)/row_height).max(0)as usize;let default_icon=LoadIconW(ptr::null_mut(),32512usize as *const u16);
+ } text(dc,v.theme.label,0xada39b,"Status",Rect{left:s(cols[1]-104),top:s(80),right:s(cols[1]-8),bottom:s(112)},0x24); let row_height=s(30);let first=s(112);let bottom=r.bottom-s(30);let count=((bottom-first)/row_height).max(0)as usize;let default_icon=LoadIconW(ptr::null_mut(),32512usize as *const u16);
  for(position,entry)in v.visible.iter().skip(v.scroll).take(count).enumerate(){let g=&v.groups[entry.group];let row=&v.snapshot.rows[entry.child.unwrap_or(g.root)];let y=first+position as i32*row_height;let selected=v.selected==Some(selection(v,*entry));let bg=if selected{0x44392b}else if entry.child.is_some(){0x1c1816}else{controls::BG};if selected||entry.child.is_some(){controls::rounded(dc,0,y,r.right-s(12),y+row_height,0,bg,bg);}
+  let eco=if entry.child.is_some(){row.efficiency}else{g.members.iter().any(|i|v.snapshot.rows[*i].efficiency)};let paused=if entry.child.is_some(){row.suspended}else{g.members.iter().all(|i|v.snapshot.rows[*i].suspended)};status_icon(dc,s(cols[1]-30),y+s(6),s(18),eco,paused);
   let usage=if entry.child.is_some(){Usage{cpu:row.cpu,memory:row.memory,disk:row.disk,network:row.network,gpu:row.gpu}}else{g.usage.clone()};let name=if entry.child.is_none()&&g.members.len()>1{format!("{} ({})",label(row),g.members.len())}else{label(row).to_string()};
-  let values=[name,percent(usage.cpu),format!("{:.1} MB",usage.memory as f64/1048576.0),rate(usage.disk,false),rate(usage.network,true),percent(usage.gpu)];
+  let values=[name,percent(usage.cpu),format!("{} MB",grouped_memory(usage.memory)),rate(usage.disk,false),rate(usage.network,true),percent(usage.gpu)];
   if entry.child.is_none()&&g.members.len()>1{text(dc,v.theme.body,0xada39b,if v.expanded.contains(&g.key)||!v.filter.is_empty()&&!matching(&v.snapshot.rows[g.root],&v.filter){"▾"}else{"▸"},Rect{left:s(4),top:y,right:s(22),bottom:y+row_height},0x25);}
   let icon_x=if entry.child.is_some(){48}else{24};let icon=row.app.as_ref().and_then(|a|a.icon()).unwrap_or(default_icon);DrawIconEx(dc,s(icon_x),y+(row_height-s(16))/2,icon,s(16),s(16),0,ptr::null_mut(),3);
   for(i,value)in values.iter().enumerate(){if i>=1&&!selected{let intensity=match i{1=>usage.cpu.unwrap_or(0.0)/100.0,2=>usage.memory as f64/v.snapshot.used_memory.max(1)as f64,_=>0.0}.clamp(0.0,1.0);if intensity>0.002{let color=0x261a25+((intensity*45.0)as u32);controls::rounded(dc,s(cols[i]),y,s(cols[i+1]),y+row_height,0,color,color);}}
-   text(dc,v.theme.body,if i==0{0xeee9e6}else{0xd6cec7},value,Rect{left:if i==0{s(icon_x+24)}else{s(cols[i]+8)},top:y,right:s(cols[i+1]-8),bottom:y+row_height},0x24|if i>0{2}else{0});}
+   text(dc,v.theme.body,if i==0{0xeee9e6}else{0xd6cec7},value,Rect{left:if i==0{s(icon_x+24)}else{s(cols[i]+8)},top:y,right:s(cols[i+1]-8-if i==0{112}else{0}),bottom:y+row_height},0x24|if i>0{2}else{0});}
  }
  let(thumb,max)=scroll_geometry(h,v);if max>0{controls::rounded(dc,thumb.left,thumb.top,thumb.right,thumb.bottom,s(5),0x60564a,0x60564a);}if v.visible.is_empty(){text(dc,v.theme.body,0xada39b,if v.snapshot.rows.is_empty(){if v.note.is_empty(){"Reading processes…"}else{&v.note}}else{"No matching apps"},Rect{left:0,top:first+s(20),right:r.right,bottom:first+s(50)},0x25);}
  let child=v.selected.and_then(|s|match s{Selection::Process(key)=>v.snapshot.rows.iter().find(|r|(r.pid,r.created)==key),_=>None});
@@ -101,9 +102,26 @@ unsafe extern "system" fn procedure(h:H,m:u32,w:usize,l:isize)->isize{unsafe{
   0x803d=>v.groups.len()as isize,0x803e=>v.selected.and_then(|s|match s{Selection::Group(key)=>v.groups.iter().find(|g|g.key==key).map(|g|g.members.len()),Selection::Process(_)=>Some(1)}).unwrap_or(0)as isize,
   0x8040=>v.snapshot.rows.iter().filter(|r|r.app.as_ref().and_then(|a|a.icon()).is_some()).count()as isize,
   0x8042=>v.menu as isize,
+  0x8047=>v.snapshot.rows.iter().filter(|r|r.efficiency).count()as isize,0x8048=>v.snapshot.rows.iter().filter(|r|r.suspended).count()as isize,
   0x8045=>v.snapshot.rows.iter().find(|r|r.pid==w as u32).map(|r|r.memory as isize).unwrap_or(0),
   0x8043=>v.visible.iter().position(|e|e.child.is_none()&&v.groups[e.group].key.0==w as u32).map(|i|i as isize).unwrap_or(-1),
   0x8044=>v.visible.iter().position(|e|e.child.is_some_and(|i|v.snapshot.rows[i].pid==w as u32)).map(|i|i as isize).unwrap_or(-1),
   0x82=>{SetWindowLongPtrW(h,-21,0);drop(Box::from_raw(p));DefWindowProcW(h,m,w,l)},_=>DefWindowProcW(h,m,w,l)
  }
 }}
+
+// Constant-size vector icons; no image cache or icon font is needed.
+#[repr(C)]struct IconPoint{x:i32,y:i32}
+#[link(name="gdi32")]extern "system"{fn CreatePen(style:i32,width:i32,color:u32)->H;fn MoveToEx(dc:H,x:i32,y:i32,old:*mut IconPoint)->i32;fn LineTo(dc:H,x:i32,y:i32)->i32;fn PolyBezier(dc:H,points:*const IconPoint,count:u32)->i32;}
+unsafe fn status_icon(dc:H,x:i32,y:i32,size:i32,eco:bool,paused:bool){unsafe{
+ if !eco&&!paused{return;}let color=if paused{0x7ed8ee}else{0x70cc80};let pen=CreatePen(0,(size/12).max(1),color);let old=SelectObject(dc,pen);let p=|a,b|IconPoint{x:x+a*size/18,y:y+b*size/18};
+ if paused{for dx in [6,12]{MoveToEx(dc,x+dx*size/18,y+3*size/18,ptr::null_mut());LineTo(dc,x+dx*size/18,y+15*size/18);}}else{
+ for points in [[p(8,13),p(1,14),p(0,8),p(1,2),p(8,2),p(11,6),p(8,13)],[p(8,13),p(7,5),p(12,3),p(17,4),p(17,11),p(13,15),p(8,13)]]{PolyBezier(dc,points.as_ptr(),7);}MoveToEx(dc,x+6*size/18,y+17*size/18,ptr::null_mut());LineTo(dc,x+13*size/18,y+8*size/18);
+ }SelectObject(dc,old);DeleteObject(pen);
+}}
+
+fn grouped_memory(bytes:u64)->String{
+ let value=format!("{:.1}",bytes as f64/1048576.0);
+ let (whole,fraction)=value.split_once('.').unwrap();let mut result=String::with_capacity(value.len()+whole.len()/3);
+ for(i,c)in whole.chars().enumerate(){if i>0&&(whole.len()-i)%3==0{result.push(',');}result.push(c);}result.push('.');result.push_str(fraction);result
+}

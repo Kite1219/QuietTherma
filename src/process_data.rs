@@ -13,7 +13,7 @@ impl Times{fn value(&self)->u64{((self.high as u64)<<32)|self.low as u64}}
 #[repr(C)]struct Value{status:u32,value:f64}
 #[repr(C)]struct Item{name:*const u16,value:Value}
 #[link(name="pdh")]extern "system"{fn PdhOpenQueryW(source:*const u16,data:usize,query:*mut H)->u32;fn PdhAddEnglishCounterW(query:H,path:*const u16,data:usize,counter:*mut H)->u32;fn PdhCollectQueryData(query:H)->u32;fn PdhGetFormattedCounterArrayW(counter:H,format:u32,bytes:*mut u32,count:*mut u32,buffer:H)->u32;fn PdhCloseQuery(query:H)->u32;}
-#[derive(Clone,Debug)]pub struct Row{pub pid:u32,pub parent:u32,pub window:bool,pub app:Option<Arc<super::apps::App>>,pub created:u64,pub name:String,pub cpu:Option<f64>,pub memory:u64,pub disk:Option<f64>,pub network:Option<f64>,pub gpu:Option<f64>,pub threads:u32,pub handles:u32}
+#[derive(Clone,Debug)]pub struct Row{pub pid:u32,pub parent:u32,pub window:bool,pub efficiency:bool,pub suspended:bool,pub app:Option<Arc<super::apps::App>>,pub created:u64,pub name:String,pub cpu:Option<f64>,pub memory:u64,pub disk:Option<f64>,pub network:Option<f64>,pub gpu:Option<f64>,pub threads:u32,pub handles:u32}
 #[derive(Clone,Debug)]pub struct EngineUsage{pub pid:u32,pub engine:u32,pub value:f64}
 #[derive(Default)]pub struct Snapshot{pub rows:Vec<Row>,pub engines:Vec<EngineUsage>,pub cpu:Option<f64>,pub memory_percent:u32,pub used_memory:u64,pub disk:Option<f64>,pub network:Option<f64>,pub gpu:Option<f64>,pub note:String,pub milliseconds:f64,pub events:u64}
 #[derive(Default)]struct Previous{created:u64,time:u64}
@@ -46,9 +46,10 @@ impl Sampler{
   loop{if offset+std::mem::size_of::<ProcessInfo>()>bytes.len(){return Err("Invalid process snapshot layout".into());}let p=&*(bytes.as_ptr().add(offset)as *const ProcessInfo);let entry_end=if p.next==0{bytes.len()}else{offset.checked_add(p.next as usize).filter(|v|*v<=bytes.len()&&*v>offset).ok_or("Invalid process entry")?};
    let address=p.name.buffer as usize;let len=p.name.len as usize;let name=if len>0&&len%2==0&&address>=start&&address.checked_add(len).is_some_and(|v|v<=end)&&address%2==0{String::from_utf16_lossy(std::slice::from_raw_parts(p.name.buffer,len/2))}else{match p.pid{0=>"System Idle Process".into(),4=>"System".into(),_=>format!("Process {}",p.pid)}};
    let pid=p.pid as u32;let created=p.created as u64;let time=(p.user.max(0)as u64).saturating_add(p.kernel.max(0)as u64);let cpu=self.previous.get(&pid).filter(|v|v.created==created).and_then(|old|system_delta.and_then(|delta|cpu_percent(time,old.time,delta)));
-   if pid!=0{snapshot.rows.push(Row{pid,parent:p.parent as u32,window:false,app:None,created,name,cpu,memory:p.private_working.max(0) as u64,disk:None,network:None,gpu:None,threads:p.threads,handles:p.handles});}previous.insert(pid,Previous{created,time});
+   if pid!=0{snapshot.rows.push(Row{pid,parent:p.parent as u32,window:false,efficiency:false,suspended:false,app:None,created,name,cpu,memory:p.private_working.max(0) as u64,disk:None,network:None,gpu:None,threads:p.threads,handles:p.handles});}previous.insert(pid,Previous{created,time});
    let first=offset+std::mem::size_of::<ProcessInfo>();let count=(p.threads as usize).min(entry_end.saturating_sub(first)/std::mem::size_of::<ThreadInfo>());
-   for i in 0..count{let t=&*(bytes.as_ptr().add(first+i*std::mem::size_of::<ThreadInfo>())as *const ThreadInfo);threads.insert(t.tid as u32,pid);}
+   let mut suspended=count>0&&count==p.threads as usize;for i in 0..count{let t=&*(bytes.as_ptr().add(first+i*std::mem::size_of::<ThreadInfo>())as *const ThreadInfo);suspended &= t.state==5&&matches!(t.reason,5|12);threads.insert(t.tid as u32,pid);}
+   if let Some(row)=snapshot.rows.last_mut().filter(|r|r.pid==pid){row.suspended=suspended;}
    if p.next==0{break;}if p.next as usize%8!=0{return Err("Unaligned process entry".into());}offset=entry_end;
   }
   self.apps.enrich(&mut snapshot.rows);let (gpu,total_gpu,engines)=self.gpu.read();snapshot.gpu=total_gpu;snapshot.engines=engines;
@@ -78,7 +79,7 @@ fn fresh_rows()->Result<Vec<Row>,String>{unsafe{
  let bytes=std::slice::from_raw_parts(buffer.as_ptr().cast::<u8>(),(used as usize).min(buffer.len()*8));let start=bytes.as_ptr()as usize;let end=start+bytes.len();let mut offset=0;let mut rows=Vec::new();
  loop{if offset+std::mem::size_of::<ProcessInfo>()>bytes.len()||offset%8!=0{return Err("Invalid process snapshot.".into());}let p=&*(bytes.as_ptr().add(offset)as *const ProcessInfo);let address=p.name.buffer as usize;let len=p.name.len as usize;
   let name=if len>0&&len%2==0&&address%2==0&&address>=start&&address.checked_add(len).is_some_and(|v|v<=end){String::from_utf16_lossy(std::slice::from_raw_parts(p.name.buffer,len/2))}else{format!("Process {}",p.pid)};
-  if p.pid!=0{rows.push(Row{pid:p.pid as u32,parent:p.parent as u32,window:false,app:None,created:p.created as u64,name,cpu:None,memory:p.working as u64,disk:None,network:None,gpu:None,threads:p.threads,handles:p.handles});}
+  if p.pid!=0{rows.push(Row{pid:p.pid as u32,parent:p.parent as u32,window:false,efficiency:false,suspended:false,app:None,created:p.created as u64,name,cpu:None,memory:p.working as u64,disk:None,network:None,gpu:None,threads:p.threads,handles:p.handles});}
   if p.next==0{break;}offset=offset.checked_add(p.next as usize).filter(|v|*v<=bytes.len()).ok_or("Invalid process entry.")?;
  }Ok(rows)
 }}

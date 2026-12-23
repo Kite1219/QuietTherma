@@ -13,7 +13,7 @@ impl App{pub fn label(&self)->&str{self.details.get().map(|d|d.label.as_str()).u
 #[link(name="user32")]extern "system"{fn EnumWindows(callback:unsafe extern "system" fn(H,isize)->i32,value:isize)->i32;fn GetWindowThreadProcessId(h:H,pid:*mut u32)->u32;fn IsWindowVisible(h:H)->i32;fn GetWindow(h:H,command:u32)->H;fn DestroyIcon(h:H)->i32;}
 #[link(name="shell32")]extern "system"{fn ExtractIconExW(path:*const u16,index:i32,large:*mut H,small:*mut H,count:u32)->u32;}
 fn wide(s:&str)->Vec<u16>{s.encode_utf16().chain(Some(0)).collect()}
-#[link(name="kernel32")]extern "system"{fn GetApplicationUserModelId(process:H,length:*mut u32,id:*mut u16)->i32;}
+#[link(name="kernel32")]extern "system"{fn GetApplicationUserModelId(process:H,length:*mut u32,id:*mut u16)->i32;fn GetProcessInformation(process:H,class:u32,value:H,size:u32)->i32;}
 #[repr(C)]struct Guid{a:u32,b:u16,c:u16,d:[u8;8]}
 #[link(name="shell32")]extern "system"{fn SHCreateItemFromParsingName(name:*const u16,context:H,iid:*const Guid,item:*mut H)->i32;}
 #[link(name="ole32")]extern "system"{fn CoInitializeEx(reserved:H,flags:u32)->i32;fn CoUninitialize();fn CoTaskMemFree(value:H);}
@@ -31,7 +31,7 @@ unsafe extern "system" fn window(h:H,context:isize)->i32{unsafe{if IsWindowVisib
 #[derive(Default)]pub struct Cache{processes:HashMap<Key,Arc<App>>,apps:HashMap<String,Weak<App>>,loaded:usize}
 impl Cache{
  pub fn enrich(&mut self,rows:&mut [Row]){let alive:HashSet<Key>=rows.iter().map(|r|(r.pid,r.created)).collect();self.processes.retain(|k,_|alive.contains(k));self.apps.retain(|_,v|v.strong_count()>0);let mut windows:HashSet<u32>=HashSet::new();unsafe{EnumWindows(window,&mut windows as *mut _ as isize);}
-  for row in rows{row.window=windows.contains(&row.pid);let key=(row.pid,row.created);let app=self.processes.entry(key).or_insert_with(||{let path=executable(row.pid);let normalized=path.to_lowercase();if !path.is_empty(){if let Some(app)=self.apps.get(&normalized).and_then(Weak::upgrade){return app;}}
+  for row in rows{row.efficiency=efficiency(row.pid);row.window=windows.contains(&row.pid);let key=(row.pid,row.created);let app=self.processes.entry(key).or_insert_with(||{let path=executable(row.pid);let normalized=path.to_lowercase();if !path.is_empty(){if let Some(app)=self.apps.get(&normalized).and_then(Weak::upgrade){return app;}}
    let app=Arc::new(App{path,normalized:normalized.clone(),fallback:row.name.strip_suffix(".exe").unwrap_or(&row.name).to_string(),application_id:application_id(row.pid),details:OnceLock::new()});if !normalized.is_empty(){self.apps.insert(normalized,Arc::downgrade(&app));}app
   });row.app=Some(app.clone());}
  }
@@ -47,3 +47,6 @@ fn description(path:&[u16])->Option<String>{unsafe{
  let key=wide(&format!("\\StringFileInfo\\{language:04x}{codepage:04x}\\FileDescription"));if query(block,key.as_ptr(),&mut value,&mut length)==0||length==0||length>512{return None;}
  let start=block as usize;let address=value as usize;if address<start||address.checked_add(length as usize*2).is_none_or(|end|end>start+bytes as usize)||address%2!=0{return None;}let raw=std::slice::from_raw_parts(value as *const u16,length as usize);let text=String::from_utf16_lossy(&raw[..raw.iter().position(|v|*v==0).unwrap_or(raw.len())]);let text=text.trim();if text.is_empty(){None}else{Some(text.to_string())}
 }}
+
+#[repr(C)]struct Throttling{version:u32,control:u32,state:u32}
+fn efficiency(pid:u32)->bool{unsafe{let h=OpenProcess(0x1000,0,pid);if h.is_null(){return false;}let mut state=Throttling{version:1,control:0,state:0};let ok=GetProcessInformation(h,4,(&mut state as *mut Throttling).cast(),12)!=0;CloseHandle(h);ok&&state.control&state.state&1!=0}}
